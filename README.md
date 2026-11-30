@@ -1,6 +1,6 @@
 # Daily Encouragement
 
-Daily Encouragement is an Android app that presents daily excerpts for SGI Nichiren Buddhists. Browse by date or search your default collection by keyword. Choose **All sources** to search all three. Excerpts and search work offline, though Daily Wisdom citations link to the SGI library for sources.
+Daily Encouragement is an Android app for SGI Nichiren Buddhists. It presents daily excerpts from **Daily Wisdom**, **Daily Buddhism**, and **For Today and Tomorrow**. Browse by date or search by keyword in your default collection. Choose **All sources** to search all three. Excerpts and search work offline. Daily Wisdom citations link to the SGI library.
 
 ## Screenshots
 
@@ -11,7 +11,7 @@ The excerpt reader in Paper and Cobalt, shown with sample text.
 
 ## Install
 
-Download the APK from the [0.1.0 release notes](releases/0.1.0.md). Daily Encouragement requires Android 8.0 or newer. Open the downloaded APK on your phone and follow Android’s installation prompts.
+Download the APK from [GitHub Releases](https://github.com/swishyswoosh/daily-encourage/releases/latest). Daily Encouragement requires Android 8.0 or newer. Open the downloaded APK on your phone and follow Android’s installation prompts.
 
 ## The home-screen widget
 
@@ -20,6 +20,7 @@ Download the APK from the [0.1.0 release notes](releases/0.1.0.md). Daily Encour
 3. Choose a collection or **Follow app default**, then tap **Save widget**.
 4. Scroll the widget to read the full passage.
 5. Tap the excerpt to open it in the app or tap the source line to change the collection.
+6. Tap **Read aloud** to hear the excerpt using Android’s text-to-speech voice.
 
 The widget follows Android’s appearance unless you choose a theme in the app.
 
