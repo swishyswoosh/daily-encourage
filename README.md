@@ -1,6 +1,6 @@
 # Daily Encouragement
 
-Daily Encouragement is an Android app that presents daily readings for SGI Nichiren Buddhists. Browse by date or search your default collection by keyword. Choose **All sources** to search all three. Readings and search work offline, though Daily Wisdom citations link to the SGI library for sources.
+Daily Encouragement is an Android app that presents daily excerpts for SGI Nichiren Buddhists. Browse by date or search your default collection by keyword. Choose **All sources** to search all three. Excerpts and search work offline, though Daily Wisdom citations link to the SGI library for sources.
 
 ## Screenshots
 
@@ -19,7 +19,7 @@ Download the APK from the [0.1.0 release notes](releases/0.1.0.md). Daily Encour
 2. Place the widget on the home screen. It starts at 4 × 4 on launchers that support grid sizing and can be resized.
 3. Choose a collection or **Follow app default**, then tap **Save widget**.
 4. Scroll the widget to read the full passage.
-5. Tap the reading to open it in the app or tap the source line to change the collection.
+5. Tap the excerpt to open it in the app or tap the source line to change the collection.
 
 The widget follows Android’s appearance unless you choose a theme in the app.
 
