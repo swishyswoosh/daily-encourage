@@ -18,7 +18,7 @@ Daily Encouragement is an Android app for SGI Nichiren Buddhists.
 
 ## Download for Android
 
-[Download DailyEncouragement-0.1.0.apk](https://github.com/swishyswoosh/daily-encourage/releases/download/v0.1.0/DailyEncouragement-0.1.0.apk) · [Release notes](releases/0.1.0.md)
+[Download the Android APK on GitHub](https://github.com/swishyswoosh/daily-encourage/releases/latest) · [Release notes](releases/0.1.1.md)
 
 Requires Android 8 or later.
 

@@ -11,8 +11,8 @@ android {
         applicationId = "app.dailyencouragement"
         minSdk = 26
         targetSdk = 36
-        versionCode = 19
-        versionName = "0.1.0"
+        versionCode = 20
+        versionName = "0.1.1"
     }
     sourceSets.named("main") {
         assets.srcDir("../catalog")
