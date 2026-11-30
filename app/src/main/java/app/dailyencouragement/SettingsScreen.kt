@@ -24,10 +24,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -55,21 +58,6 @@ fun SettingsScreen(
             PassageSizeControls(passageTextSize, passageTextSize ?: PassageTextSize.of(23), setPassageTextSize)
         }
         HorizontalDivider()
-        val uriHandler = LocalUriHandler.current
-        Row(
-            Modifier.fillMaxWidth()
-                .clickable(role = Role.Button) {
-                    uriHandler.openUri("https://github.com/swishyswoosh/daily-encourage")
-                }
-                .heightIn(min = 48.dp).padding(vertical = 8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text("About", style = MaterialTheme.typography.bodyLarge)
-            Text("Source code", color = MaterialTheme.colorScheme.primary,
-                style = MaterialTheme.typography.bodyMedium)
-        }
-        HorizontalDivider()
         Text("Theme", Modifier.padding(top = 10.dp, bottom = 8.dp), style = MaterialTheme.typography.bodyLarge)
         Column(
             Modifier.selectableGroup().padding(bottom = 16.dp),
@@ -83,6 +71,69 @@ fun SettingsScreen(
                 selected = themeSelection.active == EncouragementTheme.System,
                 modifier = Modifier.fillMaxWidth(),
             ) { setTheme(EncouragementTheme.System) }
+        }
+        HorizontalDivider()
+        AboutSection()
+    }
+}
+
+@Composable
+private fun AboutSection() {
+    val uriHandler = LocalUriHandler.current
+    val version = BuildConfig.VERSION_NAME
+    val update by produceState(AppUpdate.Checking, version) {
+        value = checkForAppUpdate(version)
+    }
+    Row(
+        Modifier.fillMaxWidth()
+            .clickable(role = Role.Button) { uriHandler.openUri(RepositoryUrl) }
+            .heightIn(min = 48.dp).padding(vertical = 8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("About", style = MaterialTheme.typography.bodyLarge)
+        Text("Source code", color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.bodyMedium)
+    }
+    val label = when (update) {
+        AppUpdate.Checking -> "Checking…"
+        AppUpdate.Available -> "Update available"
+        AppUpdate.UpToDate -> "Up to date"
+        AppUpdate.Unavailable -> "Couldn’t check"
+    }
+    val available = update == AppUpdate.Available
+    val colors = MaterialTheme.colorScheme
+    Row(
+        Modifier.fillMaxWidth().padding(bottom = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("Version $version", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        val action = if (available) Modifier.clickable(role = Role.Button) {
+            uriHandler.openUri("$RepositoryUrl/releases/latest")
+        }.heightIn(min = 48.dp) else Modifier
+        Box(action.semantics { liveRegion = LiveRegionMode.Polite }, contentAlignment = Alignment.Center) {
+            Surface(
+                shape = CircleShape,
+                color = if (available) colors.primaryContainer else colors.surfaceVariant,
+                contentColor = if (available) colors.onPrimaryContainer else colors.onSurfaceVariant,
+            ) {
+                Text(label, Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+                    style = MaterialTheme.typography.labelMedium)
+            }
+        }
+    }
+    Column(
+        Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            stringResource(R.string.print_sources),
+            Modifier.semantics { heading() },
+            style = MaterialTheme.typography.titleSmall,
+        )
+        stringArrayResource(R.array.print_source_references).forEach { reference ->
+            Text(reference, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
         }
     }
 }

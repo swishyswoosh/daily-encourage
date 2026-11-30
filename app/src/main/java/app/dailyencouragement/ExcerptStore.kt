@@ -115,14 +115,4 @@ class EncouragementPreferences(context: Context) {
     var passageTextSize: PassageTextSize?
         get() = PassageTextSize.fromPreference(settings.getString("passage_text_size", null))
         set(value) { settings.edit().putString("passage_text_size", value?.fontSize?.toString()).apply() }
-
-    fun pinnedSource(id: Int): Source? = Source.fromId(settings.getString("widget_" + id, null))
-
-    fun setWidgetSource(id: Int, source: Source?) {
-        settings.edit().putString("widget_" + id, source?.id).apply()
-    }
-
-    fun removeWidget(id: Int) {
-        settings.edit().remove("widget_" + id).apply()
-    }
 }

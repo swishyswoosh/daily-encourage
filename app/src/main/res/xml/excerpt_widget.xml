@@ -10,6 +10,4 @@
     android:minResizeHeight="98dp"
     android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="0"
-    android:configure="app.dailyencouragement.WidgetSettingsActivity"
-    android:widgetFeatures="reconfigurable"
     android:widgetCategory="home_screen" />

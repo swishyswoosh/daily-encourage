@@ -66,9 +66,4 @@ class ExcerptLogicTest {
         assertEquals(Source.Wisdom, Source.default)
         assertEquals(listOf(Source.Wisdom, Source.Buddhism, Source.Tomorrow), Source.entries.toList())
     }
-
-    @Test fun followDefaultAndPinnedSourcesAreIndependent() {
-        assertEquals(Source.Wisdom, widgetSource(null, Source.Wisdom))
-        assertEquals(Source.Tomorrow, widgetSource(Source.Tomorrow, Source.Wisdom))
-    }
 }

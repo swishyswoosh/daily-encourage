@@ -3,6 +3,7 @@ package app.dailyencouragement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -26,8 +27,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -44,6 +47,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -51,6 +55,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle as DateTextStyle
 import java.time.temporal.WeekFields
 import java.util.Locale
+import kotlin.math.abs
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 
@@ -77,7 +82,26 @@ fun ReaderScreen(
         }
     }
     val palette = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxSize().padding(horizontal = 22.dp)) {
+    val layoutDirection = LocalLayoutDirection.current
+    val onDateChange by rememberUpdatedState(changeDate)
+    Column(
+        Modifier.fillMaxSize()
+            .pointerInput(date, layoutDirection) {
+                var distance = 0f
+                val minimumSwipe = 56.dp.toPx()
+                detectHorizontalDragGestures(
+                    onDragStart = { distance = 0f },
+                    onDragEnd = {
+                        if (abs(distance) >= minimumSwipe) {
+                            val forward = if (layoutDirection == LayoutDirection.Ltr) distance < 0 else distance > 0
+                            onDateChange(if (forward) date.plusDays(1) else date.minusDays(1))
+                        }
+                    },
+                    onHorizontalDrag = { _, amount -> distance += amount },
+                )
+            }
+            .padding(horizontal = 22.dp),
+    ) {
         SourceButton(source.label, chooseSource)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { changeDate(date.minusDays(1)) }) {

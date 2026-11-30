@@ -13,18 +13,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.longPreferencesKey
-import androidx.glance.currentState
-import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
-import androidx.glance.ColorFilter
 import androidx.glance.Image
 import androidx.glance.ImageProvider
-import androidx.glance.layout.ContentScale
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
@@ -33,15 +30,18 @@ import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.lazy.LazyColumn
 import androidx.glance.appwidget.provideContent
+import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.background
 import androidx.glance.color.ColorProvider
+import androidx.glance.currentState
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
+import androidx.glance.layout.ContentScale
 import androidx.glance.layout.Row
-import androidx.glance.layout.fillMaxWidth
-import androidx.glance.layout.size
 import androidx.glance.layout.fillMaxSize
+import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.padding
+import androidx.glance.layout.size
 import androidx.glance.text.FontFamily
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
@@ -73,7 +73,7 @@ class ExcerptWidget : GlanceAppWidget() {
                     ColorProvider(day = light.onSurfaceVariant, night = dark.onSurfaceVariant),
                 )
                 val card by produceState<WidgetExcerpt?>(initialValue = null) {
-                    val source = widgetSource(preferences.pinnedSource(widgetId), preferences.source)
+                    val source = preferences.source
                     val date = LocalDate.now()
                     val body = try {
                         ExcerptStore.open(context).excerpts().forDate(source.id, date.monthValue, date.dayOfMonth)?.excerpt?.body
@@ -85,30 +85,28 @@ class ExcerptWidget : GlanceAppWidget() {
                     }
                     val launch = Intent(context, MainActivity::class.java).apply {
                         action = OpenAction
+                        data = Uri.fromParts("dailyencouragement-widget", widgetId.toString(), null)
                         putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
                         putExtra(SourceExtra, source.id)
                         putExtra(DateExtra, date.toString())
                         addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                     }
-                    val configure = Intent(context, WidgetSettingsActivity::class.java).apply {
-                        data = Uri.fromParts("dailyencouragement-widget", widgetId.toString(), null)
-                        putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    }
-                    val speech = body?.takeIf { it.isNotBlank() }?.let { excerpt ->
+                    val speech = body?.trim()?.takeIf(String::isNotEmpty)?.let { excerpt ->
                         Intent(context, WidgetSpeechActivity::class.java).apply {
                             data = Uri.Builder().scheme("dailyencouragement-widget").authority("speech")
-                                .appendPath(widgetId.toString()).appendPath(source.id).appendPath(date.toString()).build()
+                                .appendPath(widgetId.toString()).appendPath(source.id)
+                                .appendPath(date.toString()).build()
                             putExtra(WidgetSpeechActivity.ExcerptText, excerpt)
                             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         }
                     }
                     val label = date.formatDate("MMMMd", context.resources.configuration.locales[0])
-                    value = WidgetExcerpt(label, source, body, launch, configure, speech)
+                    value = WidgetExcerpt(label, source, body, launch, speech)
                 }
                 val entry = card
-                if (entry != null) ExcerptCard(entry, colors, context.getString(R.string.widget_read_aloud))
-                else Text("Loading today’s encouragement…", style = TextStyle(color = colors.text))
+                if (entry != null) {
+                    ExcerptCard(entry, colors, context.getString(R.string.widget_read_aloud))
+                } else Text("Loading today’s encouragement…", style = TextStyle(color = colors.text))
             }
         }
     }
@@ -139,7 +137,6 @@ private data class WidgetExcerpt(
     val source: Source,
     val body: String?,
     val launch: Intent,
-    val configure: Intent,
     val speech: Intent?,
 )
 
@@ -155,44 +152,35 @@ private fun ExcerptCard(entry: WidgetExcerpt, colors: WidgetColors, readAloudLab
     Column(
         GlanceModifier.fillMaxSize()
             .background(ImageProvider(R.drawable.widget_card), ContentScale.FillBounds, ColorFilter.tint(colors.surface))
-            .padding(horizontal = 14.dp, vertical = 9.dp),
+            .padding(start = 14.dp, end = 14.dp, top = 9.dp, bottom = 3.dp),
     ) {
-        Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                entry.dateLabel, GlanceModifier.defaultWeight().clickable(openExcerpt),
-                style = TextStyle(color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.Serif),
-                maxLines = 1,
-            )
-            entry.speech?.let { speech ->
-                Text(
-                    readAloudLabel,
-                    GlanceModifier.clickable(actionStartActivity(speech)).padding(start = 10.dp, top = 7.dp, bottom = 7.dp),
-                    style = TextStyle(color = colors.text, fontSize = 12.sp, fontWeight = FontWeight.Medium),
-                    maxLines = 1,
-                )
-            }
-        }
-        Row(
-            GlanceModifier.fillMaxWidth().clickable(actionStartActivity(entry.configure)),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                entry.source.label, GlanceModifier.defaultWeight(),
-                style = TextStyle(color = colors.secondaryText, fontSize = 12.sp),
-                maxLines = 2,
-            )
-            Image(
-                ImageProvider(R.drawable.ic_dropdown), "Widget source settings", GlanceModifier.size(16.dp),
-                colorFilter = ColorFilter.tint(colors.secondaryText),
-            )
-        }
+        Text(
+            entry.dateLabel, GlanceModifier.fillMaxWidth().clickable(openExcerpt),
+            style = TextStyle(color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.Serif),
+            maxLines = 1,
+        )
+        Text(
+            entry.source.label, GlanceModifier.fillMaxWidth().clickable(openExcerpt),
+            style = TextStyle(color = colors.secondaryText, fontSize = 12.sp),
+            maxLines = 2,
+        )
         LazyColumn(GlanceModifier.fillMaxWidth().defaultWeight()) {
             item {
                 Text(
                     entry.body?.trim() ?: "Open to load today’s excerpt.",
                     GlanceModifier.fillMaxWidth().clickable(openExcerpt),
                     style = TextStyle(color = colors.text, fontSize = 15.sp, fontFamily = FontFamily.Serif),
+                )
+            }
+        }
+        entry.speech?.let { speech ->
+            Row(GlanceModifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
+                Image(
+                    ImageProvider(R.drawable.ic_volume_up),
+                    readAloudLabel,
+                    GlanceModifier.size(40.dp).clickable(actionStartActivity(speech)).padding(10.dp),
+                    colorFilter = ColorFilter.tint(colors.text),
                 )
             }
         }
@@ -210,12 +198,6 @@ class ExcerptWidgetReceiver : GlanceAppWidgetReceiver() {
     override fun onDisabled(context: Context) {
         WidgetRefresh.cancel(context)
         super.onDisabled(context)
-    }
-
-    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
-        val preferences = EncouragementPreferences(context)
-        appWidgetIds.forEach(preferences::removeWidget)
-        super.onDeleted(context, appWidgetIds)
     }
 }
 

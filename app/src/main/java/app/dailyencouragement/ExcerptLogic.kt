@@ -87,8 +87,6 @@ fun fitPassageTextSize(fits: (PassageTextSize) -> Boolean): PassageTextSize {
     return PassageTextSize.of(low)
 }
 
-fun widgetSource(pinned: Source?, default: Source): Source = pinned ?: default
-
 fun dateForExcerpt(month: Int, day: Int, year: Int): LocalDate {
     val validYear = if (month == 2 && day == 29) {
         generateSequence(year) { it + 1 }.first { Year.isLeap(it.toLong()) }
