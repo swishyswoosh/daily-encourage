@@ -5,6 +5,7 @@ Daily Encouragement is an Android app for SGI Nichiren Buddhists.
 - Read daily excerpts from **Daily Wisdom**, **Daily Buddhism**, and **For Today and Tomorrow**.
 - Browse excerpts by date.
 - Search all three collections offline.
+- Read or listen to the day’s excerpt from the **Today’s Encouragement** launcher widget.
 
 ## Screenshots
 
