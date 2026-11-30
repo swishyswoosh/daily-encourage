@@ -14,6 +14,9 @@ android {
         versionCode = 19
         versionName = "0.1.0"
     }
+    sourceSets.named("main") {
+        assets.srcDir("../catalog")
+    }
     buildFeatures {
         compose = true
         buildConfig = true

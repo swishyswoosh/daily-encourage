@@ -8,8 +8,8 @@ Swipe left on an excerpt to go to the next day or right to go back one day. Auto
 
 The Android excerpt reader in Paper and Cobalt, shown with sample text.
 
-<img src="screenshots/paper.png" alt="Excerpt reader in the Paper theme" width="260">
-<img src="screenshots/cobalt.png" alt="Excerpt reader in the Cobalt theme" width="260">
+<img src="docs/screenshots/paper.png" alt="Excerpt reader in the Paper theme" width="260">
+<img src="docs/screenshots/cobalt.png" alt="Excerpt reader in the Cobalt theme" width="260">
 
 ## Download for Android
 

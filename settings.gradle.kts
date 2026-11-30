@@ -14,4 +14,5 @@ dependencyResolutionManagement {
 }
 rootProject.name = "DailyEncouragement"
 include(":app")
+project(":app").projectDir = file("app/android")
 includeBuild("shared")

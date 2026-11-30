@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-repo=$(cd "$SRCROOT/.." && pwd)
+repo=$(cd "$SRCROOT/../.." && pwd)
 case "$CONFIGURATION" in
     Debug) taskConfiguration=Debug; outputConfiguration=debugFramework ;;
     Release) taskConfiguration=Release; outputConfiguration=releaseFramework ;;
@@ -20,7 +20,7 @@ for architecture in $ARCHS; do
         iphonesimulator:x86_64) taskTarget=IosX64; outputTarget=iosX64 ;;
         *) echo "error: Unsupported iOS architecture: $PLATFORM_NAME $architecture" >&2; exit 1 ;;
     esac
-    set -- "$@" ":shared:link${taskConfiguration}Framework${taskTarget}"
+    set -- "$@" "link${taskConfiguration}Framework${taskTarget}"
     framework="$repo/shared/build/bin/$outputTarget/$outputConfiguration/$frameworkName.framework"
     if [ -z "$firstFramework" ]; then
         firstFramework=$framework
@@ -33,7 +33,7 @@ if [ "$#" -eq 0 ]; then
     exit 1
 fi
 
-"$repo/gradlew" --project-dir "$repo" --console=plain "$@"
+"$repo/gradlew" --project-dir "$repo/shared" --console=plain "$@"
 mkdir -p "$BUILT_PRODUCTS_DIR"
 staging=$(mktemp -d "$BUILT_PRODUCTS_DIR/KotlinFramework.XXXXXX")
 trap 'rm -rf "$staging"' EXIT HUP INT TERM

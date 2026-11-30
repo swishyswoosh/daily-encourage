@@ -94,7 +94,7 @@
 			isa = PBXFileReference;
 			lastKnownFileType = file;
 			name = "excerpts.db";
-			path = "../app/src/main/assets/excerpts.db";
+			path = "../catalog/excerpts.db";
 			sourceTree = "<group>";
 		};
 		0EA1F63DB58DB6EAB431F060 /* App-Info.plist */ = {
