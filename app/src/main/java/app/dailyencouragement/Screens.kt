@@ -103,13 +103,14 @@ fun ReaderScreen(
             .padding(horizontal = 22.dp),
     ) {
         SourceButton(source.label, chooseSource)
+        val dateButtonSize = Modifier.size(width = 52.dp, height = 28.dp)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { changeDate(date.minusDays(1)) }) {
+            IconButton(onClick = { changeDate(date.minusDays(1)) }, modifier = dateButtonSize) {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, "Previous day", Modifier.size(18.dp))
             }
             Text(date.shortDate(), Modifier.weight(1f),
                 style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
-            IconButton(onClick = { changeDate(date.plusDays(1)) }) {
+            IconButton(onClick = { changeDate(date.plusDays(1)) }, modifier = dateButtonSize) {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, "Next day", Modifier.size(18.dp))
             }
         }

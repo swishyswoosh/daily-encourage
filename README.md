@@ -19,7 +19,7 @@ Daily Encouragement requires Android 8.0 or newer. Open the downloaded APK on yo
 
 ## The home-screen widget
 
-1. Open your launcher’s widget picker and look for **Today’s Encouragement** under **Daily Encouragement**.
+1. Open your launcher’s widget picker and look for **Today’s Encouragement**.
 2. Place the widget on the home screen. It starts at 4 × 4 on launchers that support grid sizing and can be resized.
 3. Scroll the widget to read the full passage.
 4. Tap the excerpt to open it in the app.
