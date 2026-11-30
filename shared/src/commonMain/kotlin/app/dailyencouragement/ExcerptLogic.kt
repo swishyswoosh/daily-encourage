@@ -1,7 +1,6 @@
 package app.dailyencouragement
 
-import java.time.LocalDate
-import java.time.Year
+import kotlin.jvm.JvmInline
 
 enum class Source(val id: String, val label: String) {
     Wisdom("dailywisdom", "Daily Wisdom"),
@@ -87,16 +86,10 @@ fun fitPassageTextSize(fits: (PassageTextSize) -> Boolean): PassageTextSize {
     return PassageTextSize.of(low)
 }
 
-fun dateForExcerpt(month: Int, day: Int, year: Int): LocalDate {
-    val validYear = if (month == 2 && day == 29) {
-        generateSequence(year) { it + 1 }.first { Year.isLeap(it.toLong()) }
-    } else {
-        year
-    }
-    return LocalDate.of(validYear, month, day)
-}
-
-private val keyword = Regex("[\\p{L}\\p{N}\\p{M}]+")
+// Kotlin/Native uses the individual Unicode categories for letters, numbers, and marks.
+private val keyword = Regex(
+    """[\p{Lu}\p{Ll}\p{Lt}\p{Lm}\p{Lo}\p{Nd}\p{Nl}\p{No}\p{Mn}\p{Mc}\p{Me}]+""",
+)
 
 fun keywordQuery(input: String): String = keyword.findAll(input.take(512))
     .take(20)

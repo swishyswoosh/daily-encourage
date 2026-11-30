@@ -2,11 +2,6 @@
     <string name="app_name">Daily Encouragement</string>
     <string name="launcher_app_name">Encouragement</string>
     <string name="print_sources">Print sources</string>
-    <string-array name="print_source_references" translatable="false">
-        <item>Daily Wisdom: From the Writings of Nichiren Daishonin\n(ISBN 978-0-915678-92-1)</item>
-        <item>Buddhism Day by Day: Wisdom for Modern Life by Daisaku Ikeda\n(ISBN 978-0-9723267-5-9)</item>
-        <item>For Today &amp; Tomorrow: Daily Encouragement by Daisaku Ikeda\n(ISBN 978-0-915678-63-1)</item>
-    </string-array>
     <string name="widget_name">Today’s Encouragement</string>
     <string name="widget_read_aloud">Read aloud</string>
     <string name="widget_speech_starting">Starting the Android voice…</string>

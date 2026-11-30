@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "DailyEncouragement"
 include(":app")
+includeBuild("shared")

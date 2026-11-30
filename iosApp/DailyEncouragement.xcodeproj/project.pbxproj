@@ -1,0 +1,475 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		4136158BCEB7C5603FCFD865 /* SharedFramework */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = D658CE33C967A26ECFB9311E /* SharedFramework configurations */;
+			buildPhases = (F7B1ACDA3AB24E507EEB6534 /* Build Kotlin framework */,);
+			dependencies = ();
+			name = SharedFramework;
+			productName = SharedFramework;
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		9A23E757BE0597B3B7656F0E /* App icon assets */ = {
+			isa = PBXBuildFile;
+			fileRef = 28AAD1477D5182D66D4B03B3 /* Assets.xcassets */;
+		};
+		7DD57E09C789367DE8E9EAD3 /* App catalog */ = {
+			isa = PBXBuildFile;
+			fileRef = 8A62573D6AFCD068FDC90171 /* excerpts.db */;
+		};
+		0B0881F4AEC5C1691AEB8CA5 /* Widget catalog */ = {
+			isa = PBXBuildFile;
+			fileRef = 8A62573D6AFCD068FDC90171 /* excerpts.db */;
+		};
+		95FE342FB08AAF4DE30A0653 /* App core framework */ = {
+			isa = PBXBuildFile;
+			fileRef = FBE6A16C542FE71EA0839034 /* DailyEncouragementCore.framework */;
+		};
+		F77FED2824E70C455A4327DB /* Widget core framework */ = {
+			isa = PBXBuildFile;
+			fileRef = FBE6A16C542FE71EA0839034 /* DailyEncouragementCore.framework */;
+		};
+		30962938EE8DB2DAA2CCB537 /* Embedded widget */ = {
+			isa = PBXBuildFile;
+			fileRef = 372F610D374BED31C3B70133 /* TodayEncouragement.appex */;
+			settings = {
+				ATTRIBUTES = (RemoveHeadersOnCopy, );
+			};
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BE09511C714FEBAF031F0475 /* App requires widget proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6F4DA8D93E88A08220E03B7 /* Project */;
+			proxyType = 1;
+			remoteGlobalIDString = CE78F20092B482823EE8B286 /* TodayEncouragement */;
+			remoteInfo = TodayEncouragement;
+		};
+		A022DF1D2462466E10E8EDAD /* App requires core proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6F4DA8D93E88A08220E03B7 /* Project */;
+			proxyType = 1;
+			remoteGlobalIDString = 4136158BCEB7C5603FCFD865 /* SharedFramework */;
+			remoteInfo = SharedFramework;
+		};
+		AD3DEFA7A8C41C766396179E /* Widget requires core proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6F4DA8D93E88A08220E03B7 /* Project */;
+			proxyType = 1;
+			remoteGlobalIDString = 4136158BCEB7C5603FCFD865 /* SharedFramework */;
+			remoteInfo = SharedFramework;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B893AB4AC423F620668E2E7D /* Embed widget */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (30962938EE8DB2DAA2CCB537 /* Embedded widget */,);
+			name = "Embed Widget Extension";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		28AAD1477D5182D66D4B03B3 /* Assets.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			name = "Assets.xcassets";
+			path = "Resources/Assets.xcassets";
+			sourceTree = "<group>";
+		};
+		8A62573D6AFCD068FDC90171 /* excerpts.db */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = file;
+			name = "excerpts.db";
+			path = "../app/src/main/assets/excerpts.db";
+			sourceTree = "<group>";
+		};
+		0EA1F63DB58DB6EAB431F060 /* App-Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			name = "App-Info.plist";
+			path = "Config/App-Info.plist";
+			sourceTree = "<group>";
+		};
+		7BD367FB3D383A43C6E8CA87 /* Widget-Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			name = "Widget-Info.plist";
+			path = "Config/Widget-Info.plist";
+			sourceTree = "<group>";
+		};
+		BB748152FC29891E23BC73E9 /* AppGroup.entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			name = "AppGroup.entitlements";
+			path = "Config/AppGroup.entitlements";
+			sourceTree = "<group>";
+		};
+		7E4509E4DEC785C2C36E4CE3 /* build-shared-framework.sh */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.script.sh;
+			name = "build-shared-framework.sh";
+			path = "Config/build-shared-framework.sh";
+			sourceTree = "<group>";
+		};
+		AED0F8E552173DF6303ADFDC /* DailyEncouragement.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = DailyEncouragement.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		372F610D374BED31C3B70133 /* TodayEncouragement.appex */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.app-extension;
+			includeInIndex = 0;
+			path = TodayEncouragement.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		FBE6A16C542FE71EA0839034 /* DailyEncouragementCore.framework */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.framework;
+			includeInIndex = 0;
+			path = DailyEncouragementCore.framework;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		FC4A695F02A8A53A129DCB9A /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		DF15305CC141D8294713EBA4 /* Widget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		50D0D8DD11A959484CB838E0 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D2533570C2D64FC989C84740 /* App frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (95FE342FB08AAF4DE30A0653 /* App core framework */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBACF97FB66098F0BD0DA77A /* Widget frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (F77FED2824E70C455A4327DB /* Widget core framework */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6CE6C512EA433A7FC5C88416 /* Files */ = {
+			isa = PBXGroup;
+			children = (FC4A695F02A8A53A129DCB9A /* App */, DF15305CC141D8294713EBA4 /* Widget */, 50D0D8DD11A959484CB838E0 /* Shared */, 28AAD1477D5182D66D4B03B3 /* Assets.xcassets */, 8A62573D6AFCD068FDC90171 /* excerpts.db */, 0EA1F63DB58DB6EAB431F060 /* App-Info.plist */, 7BD367FB3D383A43C6E8CA87 /* Widget-Info.plist */, BB748152FC29891E23BC73E9 /* AppGroup.entitlements */, 7E4509E4DEC785C2C36E4CE3 /* build-shared-framework.sh */, FE0A091FDBFB3E9C31B7A1BD /* Products */,);
+			name = Files;
+			sourceTree = "<group>";
+		};
+		FE0A091FDBFB3E9C31B7A1BD /* Products */ = {
+			isa = PBXGroup;
+			children = (AED0F8E552173DF6303ADFDC /* DailyEncouragement.app */, 372F610D374BED31C3B70133 /* TodayEncouragement.appex */, FBE6A16C542FE71EA0839034 /* DailyEncouragementCore.framework */,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C95E6DA03143058C7A76B4CF /* DailyEncouragement */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3A7CB38F898BCAA292D61ABB /* DailyEncouragement configurations */;
+			buildPhases = (168017323B2122379789DCFF /* App sources */, D2533570C2D64FC989C84740 /* App frameworks */, 8B3CF8E87C9099180E5CF488 /* App resources */, B893AB4AC423F620668E2E7D /* Embed widget */,);
+			buildRules = ();
+			dependencies = (AF506C670B23B4712DC72425 /* App requires core */, DDD53339B6F3938B6051C8C1 /* App requires widget */,);
+			fileSystemSynchronizedGroups = (FC4A695F02A8A53A129DCB9A /* App */, 50D0D8DD11A959484CB838E0 /* Shared */,);
+			name = DailyEncouragement;
+			productName = DailyEncouragement;
+			productReference = AED0F8E552173DF6303ADFDC /* DailyEncouragement.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CE78F20092B482823EE8B286 /* TodayEncouragement */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6F1516BFBA6CC05AA173043E /* TodayEncouragement configurations */;
+			buildPhases = (A75696926571A00B7D105651 /* Widget sources */, DBACF97FB66098F0BD0DA77A /* Widget frameworks */, 72713F1665EABADDB39665E9 /* Widget resources */,);
+			buildRules = ();
+			dependencies = (E72262A648845554423AED40 /* Widget requires core */,);
+			fileSystemSynchronizedGroups = (DF15305CC141D8294713EBA4 /* Widget */, 50D0D8DD11A959484CB838E0 /* Shared */,);
+			name = TodayEncouragement;
+			productName = TodayEncouragement;
+			productReference = 372F610D374BED31C3B70133 /* TodayEncouragement.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F6F4DA8D93E88A08220E03B7 /* Project */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					C95E6DA03143058C7A76B4CF /* DailyEncouragement */ = {
+						CreatedOnToolsVersion = 16.0;
+						SystemCapabilities = {
+							com.apple.ApplicationGroups.iOS = {
+								enabled = 1;
+							};
+						};
+					};
+					CE78F20092B482823EE8B286 /* TodayEncouragement */ = {
+						CreatedOnToolsVersion = 16.0;
+						SystemCapabilities = {
+							com.apple.ApplicationGroups.iOS = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = EA4CB304C2116E38EA8A7F98 /* Project configurations */;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base,);
+			mainGroup = 6CE6C512EA433A7FC5C88416 /* Files */;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FE0A091FDBFB3E9C31B7A1BD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (C95E6DA03143058C7A76B4CF /* DailyEncouragement */, CE78F20092B482823EE8B286 /* TodayEncouragement */, 4136158BCEB7C5603FCFD865 /* SharedFramework */,);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8B3CF8E87C9099180E5CF488 /* App resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (9A23E757BE0597B3B7656F0E /* App icon assets */, 7DD57E09C789367DE8E9EAD3 /* App catalog */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		72713F1665EABADDB39665E9 /* Widget resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (0B0881F4AEC5C1691AEB8CA5 /* Widget catalog */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F7B1ACDA3AB24E507EEB6534 /* Build Kotlin framework */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ();
+			name = "Build Kotlin Framework";
+			outputPaths = ("$(BUILT_PRODUCTS_DIR)/DailyEncouragementCore.framework",);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"$SRCROOT/Config/build-shared-framework.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		168017323B2122379789DCFF /* App sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A75696926571A00B7D105651 /* Widget sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DDD53339B6F3938B6051C8C1 /* App requires widget */ = {
+			isa = PBXTargetDependency;
+			target = CE78F20092B482823EE8B286 /* TodayEncouragement */;
+			targetProxy = BE09511C714FEBAF031F0475 /* App requires widget proxy */;
+		};
+		AF506C670B23B4712DC72425 /* App requires core */ = {
+			isa = PBXTargetDependency;
+			target = 4136158BCEB7C5603FCFD865 /* SharedFramework */;
+			targetProxy = A022DF1D2462466E10E8EDAD /* App requires core proxy */;
+		};
+		E72262A648845554423AED40 /* Widget requires core */ = {
+			isa = PBXTargetDependency;
+			target = 4136158BCEB7C5603FCFD865 /* SharedFramework */;
+			targetProxy = AD3DEFA7A8C41C766396179E /* Widget requires core proxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		40609A412964FFB79DAE9C3A /* Project Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		24B7DFA423B1C8A2130AE03E /* Project Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		95622DF472DA3B09FAF95665 /* DailyEncouragement Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/AppGroup.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				FRAMEWORK_SEARCH_PATHS = ("$(inherited)", "$(BUILT_PRODUCTS_DIR)");
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/App-Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = app.dailyencouragement;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		FB72A2109E0A3FFA2D5876A4 /* DailyEncouragement Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/AppGroup.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				FRAMEWORK_SEARCH_PATHS = ("$(inherited)", "$(BUILT_PRODUCTS_DIR)");
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/App-Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = app.dailyencouragement;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		C53799AF9612194468506F2F /* TodayEncouragement Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/AppGroup.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				FRAMEWORK_SEARCH_PATHS = ("$(inherited)", "$(BUILT_PRODUCTS_DIR)");
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Widget-Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = app.dailyencouragement.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		A90686BAB5F3F7AB0FD2740E /* TodayEncouragement Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/AppGroup.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				FRAMEWORK_SEARCH_PATHS = ("$(inherited)", "$(BUILT_PRODUCTS_DIR)");
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Widget-Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = app.dailyencouragement.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		3C06BBCA68D63E5797246934 /* SharedFramework Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+			};
+			name = Debug;
+		};
+		5B6801EE41E267CA2777CD6F /* SharedFramework Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		EA4CB304C2116E38EA8A7F98 /* Project configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (40609A412964FFB79DAE9C3A /* Project Debug */, 24B7DFA423B1C8A2130AE03E /* Project Release */,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3A7CB38F898BCAA292D61ABB /* DailyEncouragement configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (95622DF472DA3B09FAF95665 /* DailyEncouragement Debug */, FB72A2109E0A3FFA2D5876A4 /* DailyEncouragement Release */,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6F1516BFBA6CC05AA173043E /* TodayEncouragement configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (C53799AF9612194468506F2F /* TodayEncouragement Debug */, A90686BAB5F3F7AB0FD2740E /* TodayEncouragement Release */,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D658CE33C967A26ECFB9311E /* SharedFramework configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (3C06BBCA68D63E5797246934 /* SharedFramework Debug */, 5B6801EE41E267CA2777CD6F /* SharedFramework Release */,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = F6F4DA8D93E88A08220E03B7 /* Project */;
+}

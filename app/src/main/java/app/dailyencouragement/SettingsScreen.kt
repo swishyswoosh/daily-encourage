@@ -24,7 +24,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -132,7 +131,7 @@ private fun AboutSection() {
             Modifier.semantics { heading() },
             style = MaterialTheme.typography.titleSmall,
         )
-        stringArrayResource(R.array.print_source_references).forEach { reference ->
+        CatalogRules.printSources.forEach { reference ->
             Text(reference, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
         }
     }

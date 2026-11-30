@@ -193,12 +193,12 @@ private fun ReaderPassage(
 @Composable
 private fun ExcerptCitation(page: Int, writing: WisdomWriting?) {
     val palette = MaterialTheme.colorScheme
-    val label = "WND p. $page"
+    val label = citationLabel(page)
+    val url = writing?.let { citationUrl(it.id, page) }
     val citation = buildAnnotatedString {
-        if (writing == null) {
+        if (url == null) {
             append(label)
         } else {
-            val url = "https://www.nichirenlibrary.org/en/wnd-1/Content/${writing.id}#p$page"
             val style = SpanStyle(color = palette.primary, textDecoration = TextDecoration.Underline)
             withLink(LinkAnnotation.Url(url, TextLinkStyles(style = style))) { append(label) }
         }
@@ -355,18 +355,11 @@ fun SearchScreen(
 }
 
 private fun highlight(text: String, color: Color, foreground: Color): AnnotatedString = buildAnnotatedString {
-    var highlighted = false
-    var start = 0
-    text.forEachIndexed { index, character ->
-        if (character == '\u0001' || character == '\u0002') {
-            if (highlighted) withStyle(SpanStyle(color = foreground, background = color)) {
-                append(text.substring(start, index))
-            } else append(text.substring(start, index))
-            highlighted = character == '\u0001'
-            start = index + 1
-        }
+    snippetParts(text).forEach { part ->
+        if (part.highlighted) withStyle(SpanStyle(color = foreground, background = color)) {
+            append(part.text)
+        } else append(part.text)
     }
-    append(text.substring(start))
 }
 
 @Composable
