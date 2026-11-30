@@ -11,7 +11,9 @@ The excerpt reader in Paper and Cobalt, shown with sample text.
 
 ## Install
 
-Download the APK from [GitHub Releases](https://github.com/swishyswoosh/daily-encourage/releases/latest). Daily Encouragement requires Android 8.0 or newer. Open the downloaded APK on your phone and follow Android’s installation prompts.
+[Download DailyEncouragement-0.1.0.apk](https://github.com/swishyswoosh/daily-encourage/releases/download/v0.1.0/DailyEncouragement-0.1.0.apk) · [Release notes](releases/0.1.0.md)
+
+Daily Encouragement requires Android 8.0 or newer. Open the downloaded APK on your phone and follow Android’s installation prompts.
 
 ## The home-screen widget
 
