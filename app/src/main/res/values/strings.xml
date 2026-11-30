@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Daily Encouragement</string>
+    <string name="widget_name">Today’s Encouragement</string>
+    <string name="widget_read_aloud">Read aloud</string>
+    <string name="widget_speech_starting">Starting the Android voice…</string>
+    <string name="widget_speech_speaking">Reading the excerpt aloud…</string>
+    <string name="widget_speech_finished">Finished reading.</string>
+    <string name="widget_speech_unavailable">Android couldn’t read this excerpt aloud. Check your text-to-speech settings.</string>
+    <string name="widget_speech_stop">Stop</string>
+    <string name="widget_speech_close">Close</string>
+    <style name="Theme.DailyEncouragement.WidgetSpeech">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+    <style name="Theme.DailyEncouragement" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FBF3E6</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#FBF3E6</item>
+        <item name="android:navigationBarColor">#322016</item>
+        <item name="android:colorAccent">#85501E</item>
+    </style>
+</resources>
