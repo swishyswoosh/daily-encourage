@@ -34,4 +34,4 @@ The widget uses your default source and follows your system appearance unless yo
 
 ## License
 
-The app source code is available under the [MIT License](LICENSE). The bundled excerpts and third-party materials retain their respective rights.
+The app source code is available under the [GNU General Public License, version 3 or later](LICENSE). The bundled excerpts and third-party materials retain their respective rights.
