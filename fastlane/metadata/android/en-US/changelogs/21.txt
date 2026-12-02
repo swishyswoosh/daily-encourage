@@ -1,1 +1,0 @@
-The app source code is now licensed under the GNU General Public License, version 3 or later.
